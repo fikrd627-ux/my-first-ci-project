@@ -1,0 +1,26 @@
+name: Automated Project Report
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 9 * * *'
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generate report
+        run: |
+          echo "Automated Project Report" > report.txt
+          echo "Repository: $GITHUB_REPOSITORY" >> report.txt
+          echo "Date: $(date -u)" >> report.txt
+
+      - name: Display report
+        run: cat report.txt
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-report
+          path: report.txt
